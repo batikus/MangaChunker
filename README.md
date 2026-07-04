@@ -13,23 +13,6 @@ It is designed for manga/comic archives in two common shapes:
 
 You choose how many folders or images belong in each chunk, and the tool writes one PDF per chunk.
 
-## Features
-
-- Natural sorting for folders and pages, so `Chapter 2` comes before `Chapter 10`.
-- Supports `.jpg`, `.jpeg`, `.png`, `.webp`, and `.gif` images.
-- Converts images to RGB before PDF writing.
-- Converts multiple PDF chunks in parallel with `--workers`.
-- Writes PDFs to a custom output folder with `--output-folder`.
-- Supports flat image folders with `--single-folder-grouping-size`.
-- Shows a Rich-powered in-place terminal dashboard with:
-  - overall progress;
-  - active worker count;
-  - a polished chunk table;
-  - start and end folder for each chunk;
-  - shortened output paths that keep the important range visible.
-- Uses a fully custom Rich `-h` / `--help` screen with usage, arguments, options, and examples.
-- Includes `--preview` for testing the UI without creating files.
-
 ## Install
 
 ```bash
@@ -52,8 +35,6 @@ pip install -r requirements.txt
 python MangaChunker.py
 python MangaChunker.py <root_folder> <group_size>
 ```
-
-Calling `python MangaChunker.py` without arguments shows the same Rich help screen as `-h` / `--help`.
 
 Arguments:
 
@@ -92,12 +73,6 @@ Preview the dashboard:
 
 ```bash
 python MangaChunker.py --preview
-```
-
-PowerShell paths with spaces or special characters are easiest with single quotes:
-
-```powershell
-python MangaChunker.py 'C:\Users\batik\AppData\Local\Tachidesk\downloads\mangas\Mangabat (EN)\Shangri-La Frontier ~ Kusoge Hunter, Kamige Ni Idoman To Su~' 3
 ```
 
 ## Output
@@ -144,4 +119,4 @@ Single-folder mode conversion order:
 
 ## Notes
 
-Higher `--workers` values can be faster, but PDF conversion holds images in memory while writing. Start with `2` or `3` for large manga folders.
+Higher `--workers` values can be faster, but PDF conversion holds images in memory while writing. 
